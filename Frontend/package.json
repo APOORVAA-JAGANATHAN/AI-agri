@@ -1,0 +1,27 @@
+{
+  "name": "smart-agriculture-frontend",
+  "version": "1.0.0",
+  "description": "AI Powered Smart Agriculture Platform Frontend",
+  "private": true,
+  "dependencies": {
+    "chart.js": "^4.4.2",
+    "framer-motion": "^11.0.28",
+    "lucide-react": "^0.368.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.3",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  }
+}

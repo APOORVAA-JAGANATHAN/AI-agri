@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Antigravity Premium Glassmorphism UI Design System
+   Theme: Dark Glassmorphism with Animated Gradient Mesh & Particles
+   ========================================================================== */
+
+:root {
+  --bg-dark: #070913;
+  --bg-card: rgba(15, 23, 42, 0.65);
+  --bg-card-hover: rgba(20, 30, 55, 0.75);
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --bg-input-focus: rgba(255, 255, 255, 0.09);
+  
+  --grad-primary: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #6b21a8 100%);
+  --grad-btn: linear-gradient(135deg, #00c6ff 0%, #0072ff 50%, #7f00ff 100%);
+  --grad-btn-hover: linear-gradient(135deg, #00d4ff 0%, #1a82ff 50%, #8f1aff 100%);
+  --grad-text: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+  
+  --color-cyan: #00f2fe;
+  --color-blue: #3b82f6;
+  --color-purple: #8b5cf6;
+  
+  --color-success: #10b981;
+  --color-success-glow: rgba(16, 185, 129, 0.4);
+  --color-error: #ef4444;
+  --color-error-glow: rgba(239, 68, 68, 0.4);
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glass-hover: rgba(255, 255, 255, 0.25);
+  
+  --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                 0 0 0 1px rgba(255, 255, 255, 0.1),
+                 inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  --shadow-btn: 0 10px 25px -5px rgba(0, 114, 255, 0.4),
+                0 0 20px rgba(0, 242, 254, 0.2);
+
+  --font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  --radius-lg: 24px;
+  --radius-md: 14px;
+}
+
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 320px;
+  max-width: 400px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  transform: translateX(120%);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.toast.show { transform: translateX(0); }
+.toast-icon { font-size: 20px; margin-top: 2px; }
+.toast-content { flex: 1; }
+.toast-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
+.toast-msg { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+.toast-close { background: none; border: none; color: var(--text-dim); font-size: 14px; cursor: pointer; }
+.toast-progress { position: absolute; bottom: 0; left: 0; height: 3px; width: 100%; }
+
+.toast.success { border-left: 4px solid var(--color-success); }
+.toast.success .toast-icon { color: var(--color-success); }
+.toast.success .toast-progress { background: var(--color-success); }
+
+.toast.error { border-left: 4px solid var(--color-error); }
+.toast.error .toast-icon { color: var(--color-error); }
+.toast.error .toast-progress { background: var(--color-error); }
+
+.toast.info { border-left: 4px solid var(--color-blue); }
+.toast.info .toast-icon { color: var(--color-blue); }
+.toast.info .toast-progress { background: var(--color-blue); }
+
+.toast.warning { border-left: 4px solid var(--color-warning); }
+.toast.warning .toast-icon { color: var(--color-warning); }
+.toast.warning .toast-progress { background: var(--color-warning); }
+
+@keyframes toastProgress {
+  from { width: 100%; }
+  to { width: 0%; }
+}

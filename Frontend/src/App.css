@@ -1,0 +1,371 @@
+/* Premium Apple-Inspired Glassmorphic CSS Design System */
+
+:root {
+  /* Dark Mode Default Theme Tokens */
+  --bg-gradient: radial-gradient(circle at top right, #0c1c1a, #070b0e 60%);
+  --panel-bg: rgba(13, 22, 28, 0.45);
+  --panel-border: rgba(16, 185, 129, 0.15);
+  --panel-border-hover: rgba(16, 185, 129, 0.35);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --primary-glow: rgba(16, 185, 129, 0.1);
+  --accent-color: #10b981;
+  --accent-hover: #059669;
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-blur: blur(16px);
+  --text-accent: #34d399;
+  --sidebar-active-bg: rgba(16, 185, 129, 0.15);
+  --input-bg: rgba(7, 10, 15, 0.6);
+  --nav-bg: rgba(7, 11, 15, 0.7);
+}
+
+/* Light Mode Theme Token Modifications */
+html:not(.dark-mode) {
+  --bg-gradient: radial-gradient(circle at top right, #eefaf6, #f3f4f6 60%);
+  --panel-bg: rgba(255, 255, 255, 0.55);
+  --panel-border: rgba(16, 185, 129, 0.2);
+  --panel-border-hover: rgba(16, 185, 129, 0.5);
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --primary-glow: rgba(16, 185, 129, 0.05);
+  --accent-color: #059669;
+  --accent-hover: #047857;
+  --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+  --glass-blur: blur(16px);
+  --text-accent: #047857;
+  --sidebar-active-bg: rgba(16, 185, 129, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --nav-bg: rgba(255, 255, 255, 0.75);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-gradient) !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Glassmorphism Panel / Card */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--panel-border-hover);
+  box-shadow: 0 12px 40px 0 var(--primary-glow);
+}
+
+/* Custom Navigation Bar */
+.glass-navbar {
+  background: var(--nav-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--panel-border);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  transition: background 0.3s ease;
+}
+
+/* Sidebar Layout */
+.sidebar-panel {
+  min-height: calc(100vh - 65px);
+  border-right: 1px solid var(--panel-border);
+  padding: 20px 10px;
+  background: rgba(13, 22, 28, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--text-primary);
+}
+
+.sidebar-link.active {
+  background: var(--sidebar-active-bg);
+  color: var(--accent-color);
+  border-left: 3px solid var(--accent-color);
+  font-weight: 600;
+}
+
+/* Premium Inputs */
+.glass-input {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+.glass-input:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 10px var(--primary-glow) !important;
+  outline: none !important;
+}
+
+/* Buttons */
+.btn-glass {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  color: #ffffff !important;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+  opacity: 0.95;
+}
+
+.btn-glass-secondary {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-color) !important;
+  border: 1px solid var(--panel-border);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-glass-secondary:hover {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--text-primary) !important;
+}
+
+/* Live News Ticker Scrolling animation */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  height: 40px;
+  background: rgba(16, 185, 129, 0.08);
+  border-bottom: 1px solid var(--panel-border);
+  display: flex;
+  align-items: center;
+}
+
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  padding-right: 100%;
+  animation: ticker-animation 45s linear infinite;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-accent);
+}
+
+@keyframes ticker-animation {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Rotating farming scene animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating-scene {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scanning Effect for Disease Detection */
+.scan-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.scan-bar {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+  box-shadow: 0 0 12px var(--accent-color);
+  animation: scan-animation 2.5s linear infinite;
+}
+
+@keyframes scan-animation {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* Pulse Glowing Dot */
+.glow-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-glow 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+/* Weather Widget styling */
+.weather-card-sun {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #f59e0b, #d97706);
+  border-radius: 50%;
+  box-shadow: 0 0 20px #f59e0b;
+}
+
+/* Micro voice assistant mic button pulse */
+.mic-btn-pulse {
+  animation: mic-glow-pulse 1.8s infinite;
+}
+
+@keyframes mic-glow-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Dropdowns and Select Inputs Visibility Fixes */
+.dropdown-menu {
+  background: var(--input-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--panel-border) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.dropdown-item {
+  color: var(--text-primary) !important;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--accent-color) !important;
+}
+
+select option {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+html:not(.dark-mode) .dropdown-menu {
+  background: #ffffff !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+html:not(.dark-mode) .dropdown-item {
+  color: #111827 !important;
+}
+
+html:not(.dark-mode) .dropdown-item:hover {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #059669 !important;
+}
+
+html:not(.dark-mode) select option {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* Custom Global Override for Light Mode Text Visibility & Readability */
+html:not(.dark-mode) .text-white:not(.btn *, .badge *, .btn, .badge, .bg-success, .bg-success *, .bg-danger, .bg-danger *, .btn-glass, .btn-glass *, .btn-success, .btn-success *, .avatar) {
+  color: var(--text-primary) !important;
+}
+html:not(.dark-mode) .text-secondary {
+  color: var(--text-secondary) !important;
+}
+html:not(.dark-mode) .bg-dark {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+html:not(.dark-mode) .bg-dark.bg-opacity-35 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+html:not(.dark-mode) .bg-dark.bg-opacity-40 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+html:not(.dark-mode) .glass-panel p,
+html:not(.dark-mode) .glass-panel span.text-secondary {
+  color: var(--text-secondary) !important;
+}
+html:not(.dark-mode) .logo-text {
+  color: var(--accent-color) !important;
+}
+html:not(.dark-mode) footer.glass-panel {
+  background: var(--nav-bg) !important;
+  border-top: 1px solid var(--panel-border) !important;
+}
+html:not(.dark-mode) footer.glass-panel p {
+  color: var(--text-secondary) !important;
+}
+html:not(.dark-mode) .form-control {
+  color: var(--text-primary) !important;
+}
+html:not(.dark-mode) .form-control::placeholder {
+  color: var(--text-secondary) !important;
+}
